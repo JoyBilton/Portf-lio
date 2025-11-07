@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio — JoyBilton.Dev</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- AOS (animações) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4a4a4a;
+      --primary-rgb: 74, 74, 74;
+      --accent: #666666;
+      --accent-dark: #333333;
+      --text-color: #333333;
+      --text-muted: #6c757d;
+      --bg-color: #f5f5f5;
+      --card-bg: #ffffff;
+      --border-color: #e0e0e0;
+      --input-bg: #ffffff;
+      --input-focus-bg: #ffffff;
+      --navbar-bg: rgba(255, 255, 255, 0.95);
+      --navbar-scrolled-bg: rgba(74, 74, 74, 0.98);
+      --shadow-color: rgba(0, 0, 0, 0.05);
+      --timeline-line: #e0e0e0;
+      --header-bg: linear-gradient(135deg, #4a4a4a, #666666);
+      --header-text: #ffffff;
+      --bg: #f5f5f5;
+      --bg-dark: #222222;
+      --text-dark: #f0f0f0;
+      --card-bg: #fff;
+      --card-bg-dark: #2d2d2d;
+      --border-dark: #3d3d3d;
+      --transition: all 0.3s ease;
+      --muted: #6c757d;
+    }
+    
+    /* Estilos para o menu de navegação */
+    .navbar {
+      background-color: var(--navbar-bg);
+      transition: all 0.3s ease;
+      padding: 0.8rem 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .navbar.scrolled {
+      background-color: var(--navbar-scrolled-bg) !important;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .navbar.scrolled .nav-link {
+      color: #fff !important;
+    }
+    
+    .navbar.scrolled .navbar-brand {
+      color: #fff !important;
+    }
+    
+    .navbar.scrolled .navbar-toggler {
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .navbar.scrolled .navbar-toggler-icon {
+      filter: brightness(10);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary-color);
+      font-size: 1.5rem;
+    }
+    
+    .nav-link {
+      color: var(--text-color);
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary-color);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 80%;
+    }
+    
+    /* Ajustes para o hero section com o menu fixo */
+    #hero {
+      padding-top: 6rem;
+    }
+    
+    body {
+      background: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      transition: var(--transition);
+      scroll-behavior: smooth;
+    }
+    
+    .hero {
+      background: var(--header-bg);
+      padding: 8rem 0 6rem;
+      position: relative;
+      overflow: hidden;
+      color: var(--header-text);
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+      z-index: 0;
+    }
+    
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .profile-img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      transition: var(--transition);
+      transform: translateY(0);
+    }
+    
+    .profile-img:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+    
+    .skill-card {
+      height: 100%;
+      transition: var(--transition);
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .skill-card .card-body {
+      padding: 1.5rem;
+    }
+    
+    .skill-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+    
+    .project-card {
+      transition: var(--transition);
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      height: 100%;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    }
+    
+    .project-img-container {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .project-card img {
+      height: 200px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    
+    .project-card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .project-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(74,74,74,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+    
+    .project-overlay-content {
+      text-align: center;
+      transform: translateY(20px);
+      transition: var(--transition);
+    }
+    
+    .project-card:hover .project-overlay-content {
+      transform: translateY(0);
+    }
+    
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    
+    .tech-tag {
+      display: inline-block;
+      background-color: #f0f0f0;
+      color: var(--text-color);
+      border-radius: 20px;
+      padding: 0.25rem 0.75rem;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+      transition: var(--transition);
+    }
+    
+    .tech-tag:hover {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    /* Timeline styles */
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      width: 3px;
+      background: var(--accent);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -1px;
+    }
+    
+    .timeline-item {
+      margin-bottom: 40px;
+      position: relative;
+    }
+    
+    .timeline-content {
+      position: relative;
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      width: calc(50% - 40px);
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content {
+      float: left;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-content {
+      float: right;
+    }
+    
+    .timeline-content::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      width: 20px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::after {
+      right: -50px;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-content::after {
+      left: -50px;
+    }
+    
+    .timeline-date {
+      display: inline-block;
+      padding: 5px 15px;
+      background: var(--accent);
+      color: white;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    
+    .timeline-item::after {
+      content: '';
+      display: block;
+      clear: both;
+    }
+    
+    .contact-card {
+      transition: var(--transition);
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      height: 100%;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .contact-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+      transition: var(--transition);
+    }
+    
+    .contact-card:hover .contact-icon {
+      transform: scale(1.1);
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      color: white;
+      margin: 0 0.5rem;
+      transition: var(--transition);
+    }
+    
+    .social-link:hover {
+      transform: translateY(-3px);
+      background-color: var(--accent-dark);
+      color: white;
+    }
+    
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1060;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .floating-wa:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    body.dark-theme {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+    
+    body.dark-theme .card,
+    body.dark-theme .modal-content,
+    body.dark-theme .form-control,
+    body.dark-theme .timeline-content,
+    body.dark-theme .contact-card,
+    body.dark-theme .skill-card {
+      background-color: var(--card-bg-dark);
+      border-color: var(--border-dark);
+      color: var(--text-dark);
+    }
+    
+    body.dark-theme .text-muted,
+    body.dark-theme .form-text {
+      color: #a0a8b0 !important;
+    }
+    
+    body.dark-theme .border-bottom,
+    body.dark-theme .border-top,
+    body.dark-theme .border {
+      border-color: var(--border-dark) !important;
+    }
+    
+    body.dark-theme .btn-outline-primary {
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+    }
+    
+    body.dark-theme .btn-outline-primary:hover {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+    
+    /* Ajustes para botões e elementos de destaque */
+    .btn-primary, .badge-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+    
+    .btn-primary:hover, .btn-primary:focus {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+    
+    /* Animations */
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+    
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 2;
+    }
+    
+    .scroll-indicator .text {
+      color: var(--header-text);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+    
+    .scroll-indicator .mouse {
+      width: 30px;
+      height: 50px;
+      border: 2px solid var(--header-text);
+      border-radius: 20px;
+      display: inline-block;
+      position: relative;
+    }
+    
+    .scroll-indicator .mouse:after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      background: var(--header-text);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      animation: scroll 2s infinite;
+    }
+    
+    @keyframes scroll {
+      0% { top: 10px; opacity: 1; }
+      100% { top: 30px; opacity: 0; }
+    }
+    
+    /* Efeitos de scroll para seções */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    
+    .reveal-section.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Indicador de progresso de scroll */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--accent), var(--accent-dark));
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.2s ease;
+    }
+    
+    /* Responsive improvements */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 6rem 0 4rem;
+        text-align: center;
+      }
+      
+      .profile-img {
+        margin-top: 2rem;
+      }
+      
+      .timeline::before {
+        left: 31px;
+      }
+      
+      .timeline-content {
+        width: calc(100% - 60px);
+        float: right !important;
+      }
+      
+      .timeline-item:nth-child(odd) .timeline-content::after,
+      .timeline-item:nth-child(even) .timeline-content::after {
+        left: -41px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Indicador de progresso de scroll -->
+  <div class="scroll-progress"></div>
+  
+  <!-- Menu de Navegação -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#hero">JoyBilton.Dev</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#hero">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#habilidades">Habilidades</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#experiencia">Experiências</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projetos">Projetos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contacto">Contactos</a>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <button id="theme-toggle" class="btn btn-outline-secondary rounded-circle">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section / Sobre Mim -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 mb-4 mb-lg-0">
+          <h1 class="display-4 fw-bold mb-4" data-aos="fade-up">Joy Bilton</h1>
+          <h2 class="h3 mb-4" data-aos="fade-up" data-aos-delay="100">Desenvolvedor Full Stack & Especialista em Sistemas</h2>
+          <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">
+            Transformando ideias em soluções digitais inovadoras. Especializado em desenvolvimento web, aplicações móveis e gestão de sistemas.
+          </p>
+          <div class="d-flex gap-3" data-aos="fade-up" data-aos-delay="300">
+            <a href="#contacto" class="btn btn-primary px-4 py-2">Contacte-me</a>
+            <a href="https://wa.me/+244932996000" target="_blank" class="btn btn-outline-light px-4 py-2">
+              <i class="fab fa-whatsapp me-2"></i>WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center" data-aos="fade-left">
+          <img src="img/imagem.jpg" alt="Joy Bilton" class="profile-img">
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="text">Role Para Baixo</div>
+      <div class="mouse"></div>
+    </div>
+  </section>
+
+  <!-- Habilidades -->
+  <section id="habilidades" class="py-6 bg-light reveal-section">
+    <div class="container py-5">
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-7 text-center">
+          <h2 class="fw-bold mb-3">Minhas Habilidades</h2>
+          <p class="text-muted">Competências técnicas e conhecimentos que utilizo para desenvolver soluções eficientes e inovadoras.</p>
+        </div>
+      </div>
+      
+      <div class="row g-4">
+        <!-- PHP -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <div class="skill-card card h-100">
+            <div class="card-body">
+              <div class="skill-icon">
+                <i class="fab fa-php"></i>
+              </div>
+              <h3 class="h5 mb-3">PHP</h3>
+              <p class="text-muted">Desenvolvimento de aplicações web robustas e dinâmicas utilizando PHP moderno, frameworks como Laravel e padrões de design avançados.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- JavaScript -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-card card h-100">
+            <div class="card-body">
+              <div class="skill-icon">
+                <i class="fab fa-js"></i>
+              </div>
+              <h3 class="h5 mb-3">JavaScript</h3>
+              <p class="text-muted">Criação de interfaces interativas e aplicações dinâmicas com JavaScript moderno, ES6+, React, Vue.js e Node.js.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- MySQL -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="skill-card card h-100">
+            <div class="card-body">
+              <div class="skill-icon">
+                <i class="fas fa-database"></i>
+              </div>
+              <h3 class="h5 mb-3">MySQL</h3>
+              <p class="text-muted">Modelagem, otimização e gestão de bases de dados relacionais, com foco em performance e segurança de dados.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Python -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="skill-card card h-100">
+            <div class="card-body">
+              <div class="skill-icon">
+                <i class="fab fa-python"></i>
+              </div>
+              <h3 class="h5 mb-3">Python</h3>
+              <p class="text-muted">Desenvolvimento de scripts, automações, análise de dados e aplicações web com Django e Flask.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- HTML/CSS -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="skill-card card h-100">
+            <div class="card-body">
+              <div class="skill-icon">
+                <i class="fas fa-code"></i>
+              </div>
+              <h3 class="h5 mb-3">HTML & CSS</h3>
+              <p class="text-muted">Criação de interfaces modernas e responsivas com HTML5, CSS3, Sass, Bootstrap e técnicas avançadas de layout.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- IA -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="skill-card card h-100">
+            <div class="card-body">
+              <div class="skill-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h3 class="h5 mb-3">Inteligência Artificial</h3>
+              <p class="text-muted">Integração de APIs de IA, desenvolvimento de chatbots e implementação de soluções baseadas em machine learning.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Gestão de Sistemas Operativos -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+          <div class="skill-card card h-100">
+            <div class="card-body">
+              <div class="skill-icon">
+                <i class="fas fa-server"></i>
+              </div>
+              <h3 class="h5 mb-3">Gestão de Sistemas</h3>
+              <p class="text-muted">Administração de servidores Linux/Windows, virtualização, containers Docker, cloud computing e segurança de sistemas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiência Profissional -->
+  <section id="experiencia" class="py-6 reveal-section">
+    <div class="container py-5">
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-7 text-center">
+          <h2 class="fw-bold mb-3">Experiência Profissional</h2>
+          <p class="text-muted">Minha trajetória profissional e principais conquistas ao longo dos anos.</p>
+        </div>
+      </div>
+      
+      <div class="timeline">
+        <!-- Experiência 1 -->
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-content">
+            <span class="timeline-date">2023 - Presente</span>
+            <h3 class="h5 mb-2">Desenvolvedor Full Stack</h3>
+            <h4 class="h6 text-muted mb-3">INSUTEC</h4>
+            <p>Desenvolvimento de aplicações web PHP, JavaScript e Python. Implementação de arquiteturas escaláveis e otimização de performance.</p>
+          </div>
+        </div>
+        
+        <!-- Experiência 2 -->
+        <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+          <div class="timeline-content">
+            <span class="timeline-date">2021 - 2023</span>
+            <h3 class="h5 mb-2">Desenvolvedor Web</h3>
+            <h4 class="h6 text-muted mb-3">Trabalhador Autônomo</h4>
+            <p>Criação de websites e sistemas web para clientes de diversos segmentos. Desenvolvimento front-end e back-end com foco em experiência do usuário.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section id="projetos" class="py-6 bg-light reveal-section">
+    <div class="container py-5">
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-7 text-center">
+          <h2 class="fw-bold mb-3">Meus Projetos</h2>
+          <p class="text-muted">Conheça alguns dos projetos que desenvolvi e as tecnologias utilizadas.</p>
+        </div>
+      </div>
+      
+      <div class="row g-4">
+        <!-- Projeto 1 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <div class="project-card card h-100">
+            <div class="project-img-container">
+              <img src="img/av.png" class="card-img-top" alt="Projeto 1">
+              <div class="project-overlay">
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="h5 mb-2">Avaliação de Desempenho</h3>
+              <p class="text-muted">Plataforma completa para Avaliação do Corpo Docente do INSUTEC.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">BootsTrap</span>
+                <span class="tech-tag">JQuery</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Projeto 2 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card card h-100">
+            <div class="project-img-container">
+              <img src="img/insutour.png" class="card-img-top" alt="Projeto 2">
+              <div class="project-overlay">
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="h5 mb-2">INSUTOUR</h3>
+              <p class="text-muted">Sistema de Gestão de Reservas de Quarto de Hotel.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">BootsTrap</span>
+                <span class="tech-tag">JQuery</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Projeto 3 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-card card h-100">
+            <div class="project-img-container">
+              <img src="img/repo.png" class="card-img-top" alt="Projeto 3">
+              <div class="project-overlay">
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="h5 mb-2">Repositório Científico</h3>
+              <p class="text-muted">Sistema para Gestão de Monografias, totalmente responsivo.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">BootsTrap</span>
+                <span class="tech-tag">JQuery</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projeto 3 -->
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-card card h-100">
+            <div class="project-img-container">
+              <img src="img/carona.png" class="card-img-top" alt="Projeto 3">
+              <div class="project-overlay">
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="h5 mb-2">Carona Sustentável</h3>
+              <p class="text-muted">Sistema diversificado, com vários focos sobre Biodiversidade Ambiental.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">BootsTrap</span>
+                <span class="tech-tag">JQuery</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contactos -->
+  <section id="contacto" class="py-6 reveal-section">
+    <div class="container py-5">
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-7 text-center">
+          <h2 class="fw-bold mb-3">Entre em Contacto</h2>
+          <p class="text-muted">Tem um projeto em mente? Vamos conversar sobre como posso ajudar.</p>
+        </div>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-lg-6" data-aos="fade-up">
+          <form class="card p-4 border-0 shadow-sm">
+            <h3 class="h4 mb-4">Envie uma mensagem</h3>
+            <div class="mb-3">
+              <label for="name" class="form-label">Nome</label>
+              <input type="text" class="form-control" id="name" placeholder="Seu nome" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" placeholder="seu.email@exemplo.com" required>
+            </div>
+            <div class="mb-4">
+              <label for="message" class="form-label">Mensagem</label>
+              <textarea class="form-control" id="message" rows="5" placeholder="Como posso ajudar?" required></textarea>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+              <button type="button" class="btn btn-outline-primary" id="whatsapp-btn">
+                <i class="fab fa-whatsapp me-2"></i>WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
+        
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="row g-4">
+            <!-- Email -->
+            <div class="col-md-6">
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <h3 class="h5 mb-2">Email</h3>
+                <p class="mb-0">
+                  <a href="mailto:joybilton0@gmail.com" class="text-decoration-none text-muted">contato@joybilton.dev</a>
+                </p>
+              </div>
+            </div>
+            
+            <!-- GitHub -->
+            <div class="col-md-6">
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <i class="fab fa-github"></i>
+                </div>
+                <h3 class="h5 mb-2">GitHub</h3>
+                <p class="mb-0">
+                  <a href="https://github.com/joybilton" target="_blank" class="text-decoration-none text-muted">github.com/joybilton</a>
+                </p>
+              </div>
+            </div>
+            
+            <!-- LinkedIn -->
+            <div class="col-md-6">
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <i class="fab fa-linkedin"></i>
+                </div>
+                <h3 class="h5 mb-2">LinkedIn</h3>
+                <p class="mb-0">
+                  <a href="https://linkedin.com/in/joybilton" target="_blank" class="text-decoration-none text-muted">linkedin.com/in/joybilton</a>
+                </p>
+              </div>
+            </div>
+            
+            <!-- WhatsApp -->
+            <div class="col-md-6">
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3 class="h5 mb-2">WhatsApp</h3>
+                <p class="mb-0">
+                  <a href="https://wa.me/+244932996000" target="_blank" class="text-decoration-none text-muted">+244 932 996 000</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+          <h3 class="h5 mb-1">JoyBilton.Dev</h3>
+          <p class="small mb-0">© 2023 Todos os direitos reservados</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <div class="social-links">
+            <a href="https://github.com/joybilton" target="_blank" class="social-link">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/in/joybilton" target="_blank" class="social-link">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://wa.me/+244932996000" target="_blank" class="social-link">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a href="https://wa.me/+244932996000" target="_blank" class="floating-wa">
+    <i class="fab fa-whatsapp fa-2x"></i>
+  </a>
+
+  <!-- Modais de Projetos -->
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  
+  <script>
+    // Inicializar AOS
+    AOS.init({
+      duration: 800,
+      once: true
+    });
+    
+    // Toggle de tema claro/escuro
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('i');
+    
+    // Verificar preferência salva
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark-theme');
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    }
+    
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-theme');
+      
+      if (body.classList.contains('dark-theme')) {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+        localStorage.setItem('theme', 'light');
+      }
+    });
+    
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    
+    // Scroll suave para links de âncora
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 70,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Indicador de progresso de scroll
+    window.addEventListener('scroll', () => {
+      const scrollProgress = document.querySelector('.scroll-progress');
+      const totalHeight = document.body.scrollHeight - window.innerHeight;
+      const progress = (window.pageYOffset / totalHeight) * 100;
+      scrollProgress.style.width = progress + '%';
+    });
+    
+    // Revelar seções ao scroll
+    const revealSections = document.querySelectorAll('.reveal-section');
+    
+    function revealOnScroll() {
+      revealSections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (sectionTop < windowHeight * 0.85) {
+          section.classList.add('active');
+          
+          // Revelar itens dentro da seção com atraso
+          const items = section.querySelectorAll('[data-aos]');
+          items.forEach((item, index) => {
+            setTimeout(() => {
+              item.classList.add('aos-animate');
+            }, index * 100);
+          });
+        }
+      });
+    }
+    
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+    
+    // Corrigir comportamento dos modais
+    const projectModals = document.querySelectorAll('.modal');
+    
+    projectModals.forEach(modal => {
+      modal.addEventListener('show.bs.modal', () => {
+        document.body.style.overflow = 'hidden';
+      });
+      
+      modal.addEventListener('hidden.bs.modal', () => {
+        document.body.style.overflow = '';
+      });
+      
+      // Fechar modal ao clicar fora do conteúdo
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          const modalInstance = bootstrap.Modal.getInstance(modal);
+          modalInstance.hide();
+        }
+      });
+    });
+    
+    // WhatsApp button
+    document.getElementById('whatsapp-btn').addEventListener('click', () => {
+      const name = document.getElementById('name').value;
+      const message = document.getElementById('message').value;
+      const whatsappMessage = `Olá, meu nome é ${name}. ${message}`;
+      const encodedMessage = encodeURIComponent(whatsappMessage);
+      window.open(`https://wa.me/+244932996000?text=${encodedMessage}`, '_blank');
+    });
+  </script>
+</body>
+</html>
